@@ -1,0 +1,28 @@
+title: Faucets
+description: Bathroom Faucets
+
+collections:
+  faucets:
+    output: false
+
+plugins:
+  - jekyll-optional-front-matter
+
+kramdown:
+  parse_block_html: true
+
+exclude:
+  - agents.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules
+  - package.json
+  - package-lock.json
+  - example
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default

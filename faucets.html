@@ -1,0 +1,153 @@
+---
+title: "Shop All Bathroom Faucets"
+description: "Browse and filter our complete collection of luxury bathroom faucets."
+---
+
+<script>
+var _p = new URLSearchParams(location.search);
+window._initQ = _p.get('q') || '';
+window._initSeries = _p.get('series') || '';
+window._initMounting = _p.get('mounting') || '';
+window._initStyle = _p.get('style') || '';
+</script>
+
+<div
+  data-scope="{
+    all: __FAUCETS__,
+    q: _initQ,
+    series: _initSeries,
+    mounting: _initMounting,
+    ds: _initStyle,
+    sort: '',
+    modal: null
+  }"
+  data-fx="document.body.classList.toggle('modal-open', !!modal)"
+>
+
+  <!-- Page Header -->
+  <div class="page-header container">
+    <div class="breadcrumb"><a href="/">Home</a> / Bathroom Faucets</div>
+    <h1 data-text="mounting ? mounting + ' Faucets' : series ? series + ' Collection' : 'Bathroom Faucets'">Bathroom Faucets</h1>
+    <p data-text="filterFaucets(all, q, series, mounting, ds, sort).length + ' products found'"></p>
+  </div>
+
+  <!-- Filters -->
+  <div class="filters">
+    <div class="container">
+      <div class="filters__row">
+        <input type="text" class="filters__search" placeholder="Search faucets…"
+          data-value="q"
+          data-oninput="e => q = e.target.value">
+
+        <select class="filters__select"
+          data-value="series"
+          data-onchange="e => series = e.target.value">
+          <option value="">All Series</option>
+          <option data-each="s in uniqueVals(all, 'series')" data-value="s" data-text="s"></option>
+        </select>
+
+        <select class="filters__select"
+          data-value="mounting"
+          data-onchange="e => mounting = e.target.value">
+          <option value="">All Mounting</option>
+          <option data-each="m in uniqueVals(all, 'mounting')" data-value="m" data-text="m"></option>
+        </select>
+
+        <select class="filters__select"
+          data-value="ds"
+          data-onchange="e => ds = e.target.value">
+          <option value="">All Styles</option>
+          <option data-each="st in uniqueVals(all, 'designStyle')" data-value="st" data-text="st"></option>
+        </select>
+
+        <select class="filters__select"
+          data-value="sort"
+          data-onchange="e => sort = e.target.value">
+          <option value="">Sort By</option>
+          <option value="name">Name</option>
+          <option value="price-asc">Price: Low → High</option>
+          <option value="price-desc">Price: High → Low</option>
+          <option value="rating">Rating</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Product Grid -->
+  <div class="products">
+    <div class="container">
+      <div class="products__grid">
+        <div class="product-card"
+          data-each="faucet in filterFaucets(all, q, series, mounting, ds, sort)"
+          data-onclick="modal = faucet">
+          <div class="product-card__img">
+            <img data-src="faucet.image" data-alt="faucet.name" loading="lazy">
+          </div>
+          <div class="product-card__info">
+            <div class="product-card__series" data-text="faucet.series"></div>
+            <h3 class="product-card__name" data-text="faucet.name"></h3>
+            <div class="product-card__price" data-text="fmtPrice(faucet)"></div>
+            <div class="product-card__rating">
+              <span class="product-card__stars" data-text="starsStr(faucet.rating)"></span>
+              <span class="product-card__reviews" data-text="'(' + faucet.reviews + ')'"></span>
+            </div>
+            <div class="product-card__finishes" data-if="faucet.finishes && faucet.finishes.length">
+              <span class="product-card__swatch"
+                data-each="fin in faucet.finishes"
+                data-style="'background:' + finishClr(fin)"
+                data-title="fin"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="products__empty" data-if="filterFaucets(all, q, series, mounting, ds, sort).length === 0">
+        No products match your filters. <a href="/faucets.html" style="color:var(--gold)">View all faucets</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Overlay -->
+  <div class="modal-overlay" data-class="{ active: !!modal }" data-onclick="modal = null"></div>
+
+  <!-- Modal Panel -->
+  <div class="modal-panel" data-class="{ active: !!modal }">
+    <div data-if="modal">
+      <button class="modal__close" data-onclick="modal = null">&times;</button>
+      <div class="modal__body">
+        <div class="modal__img">
+          <img data-src="modal.image" data-alt="modal.name">
+        </div>
+        <div class="modal__info">
+          <div class="modal__series" data-text="modal.series"></div>
+          <h2 class="modal__name" data-text="modal.name"></h2>
+          <div class="modal__price" data-text="fmtPrice(modal)"></div>
+          <div class="modal__stars">
+            <span data-text="starsStr(modal.rating)"></span>
+            <span class="modal__reviews" data-text="modal.reviews + ' reviews'"></span>
+          </div>
+
+          <div class="modal__details">
+            <div class="modal__detail"><span>Mounting</span><span data-text="modal.mounting"></span></div>
+            <div class="modal__detail"><span>Handles</span><span data-text="modal.handles"></span></div>
+            <div class="modal__detail"><span>Style</span><span data-text="modal.designStyle"></span></div>
+          </div>
+
+          <div class="modal__finishes" data-if="modal.finishes && modal.finishes.length">
+            <div class="modal__swatch" data-each="f in modal.finishes">
+              <span class="modal__swatch-dot" data-style="'background:' + finishClr(f)"></span>
+              <span data-text="f"></span>
+            </div>
+          </div>
+
+          <div class="modal__features" data-if="modal.features && modal.features.length">
+            <span class="modal__feature" data-each="feat in modal.features" data-text="feat"></span>
+          </div>
+
+          <div class="modal__desc" data-html="modal.body"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

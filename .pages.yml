@@ -1,0 +1,27 @@
+media:
+  input: assets/media
+  output: /assets/media
+
+content:
+  - name: faucets
+    label: Faucets
+    type: collection
+    path: _faucets
+    filename: "{fields.name}.md"
+    view:
+      fields: [image, name, series, price]
+    fields:
+      - { name: name, label: Name, type: string, required: true }
+      - { name: series, label: Series, type: string }
+      - { name: price, label: Price, type: number, required: true }
+      - { name: price_max, label: Price Max, type: number }
+      - { name: image, label: Image, type: image, required: true }
+      - { name: images, label: Gallery, type: image, list: true }
+      - { name: finishes, label: Finishes, type: string, list: true }
+      - { name: mounting, label: Mounting, type: select, options: { values: [Single-Hole, Widespread, Centerset, Wall-Mount, Vessel] } }
+      - { name: handles, label: Handles, type: number }
+      - { name: style, label: Style, type: select, options: { values: [Contemporary, Traditional, Transitional, Modern] } }
+      - { name: features, label: Features, type: string, list: true }
+      - { name: rating, label: Rating, type: number }
+      - { name: reviews, label: Reviews, type: number }
+      - { name: body, label: Description, type: rich-text }

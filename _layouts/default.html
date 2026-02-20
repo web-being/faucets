@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | default: site.title }}</title>
+  <meta name="description" content="{{ page.description | default: site.description }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}">
+  <style>[data-each],[data-if],[data-else]{visibility:hidden}</style>
+</head>
+<body>
+
+<script>
+window.__FAUCETS__ = [
+  {% for f in site.faucets %}{
+    slug: {{ f.slug | jsonify }},
+    name: {{ f.name | jsonify }},
+    series: {{ f.series | jsonify }},
+    price: {{ f.price | default: 0 }},
+    priceMax: {{ f.price_max | default: 0 }},
+    image: {{ f.image | jsonify }},
+    finishes: {{ f.finishes | default: "" | jsonify }},
+    mounting: {{ f.mounting | jsonify }},
+    handles: {{ f.handles | default: 1 }},
+    designStyle: {{ f.style | jsonify }},
+    features: {{ f.features | default: "" | jsonify }},
+    rating: {{ f.rating | default: 0 }},
+    reviews: {{ f.reviews | default: 0 }},
+    body: {{ f.content | strip_newlines | jsonify }}
+  }{% unless forloop.last %},{% endunless %}{% endfor %}
+];
+
+window.filterFaucets = (all, q, series, mounting, style, sort) => {
+  let r = all;
+  if (q) { let lq = q.toLowerCase(); r = r.filter(c => c.name.toLowerCase().includes(lq) || c.series.toLowerCase().includes(lq)); }
+  if (series) r = r.filter(c => c.series === series);
+  if (mounting) r = r.filter(c => c.mounting === mounting);
+  if (style) r = r.filter(c => c.designStyle === style);
+  r = [...r];
+  if (sort === 'name') r.sort((a, b) => a.name.localeCompare(b.name));
+  else if (sort === 'price-asc') r.sort((a, b) => a.price - b.price);
+  else if (sort === 'price-desc') r.sort((a, b) => b.price - a.price);
+  else if (sort === 'rating') r.sort((a, b) => b.rating - a.rating);
+  return r;
+};
+
+window.uniqueVals = (arr, key) => [...new Set(arr.map(c => c[key]).filter(Boolean))].sort();
+window.fmtPrice = c => c.priceMax && c.priceMax > c.price ? '$' + c.price + ' – $' + c.priceMax : '$' + c.price;
+window.starsStr = r => { let s = ''; for (let i = 0; i < 5; i++) s += i < Math.round(r) ? '★' : '☆'; return s; };
+window.FINISH_COLORS = {
+  Chrome: '#d4d4d4', 'Polished Chrome': '#c8c8c8',
+  'Brushed Nickel': '#b5a994', 'Vibrant Brushed Nickel': '#c2b49e',
+  'Matte Black': '#2a2a2a', 'Oil-Rubbed Bronze': '#4a3728',
+  'Polished Brass': '#d4a843'
+};
+window.finishClr = n => FINISH_COLORS[n] || '#ccc';
+</script>
+
+<!-- Header -->
+<header class="header"
+  data-scope="{ scrolled: false }"
+  data-class="{ scrolled }"
+  data-fx="window.addEventListener('scroll', () => scrolled = window.scrollY > 50, { passive: true })">
+  <div class="container header__inner">
+    <a href="/" class="logo">Faucets</a>
+    <nav class="nav">
+      <ul class="nav__list">
+        <li><a href="/#types" class="nav__link">Faucet Types</a></li>
+        <li><a href="/#finishes" class="nav__link">Finishes</a></li>
+        <li><a href="/#collections" class="nav__link">Collections</a></li>
+        <li><a href="/faucets.html" class="nav__link">Shop All</a></li>
+      </ul>
+    </nav>
+    <button class="mobile-menu-btn" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main>
+{{ content }}
+</main>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__col">
+        <h4>Stores</h4>
+        <ul>
+          <li><a href="#">About Our Stores</a></li>
+          <li><a href="#">Where to Buy</a></li>
+          <li><a href="#">Signature Stores</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#">Care &amp; Cleaning</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Pro Toolbox</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>Help</h4>
+        <ul>
+          <li><a href="#">Help &amp; FAQ</a></li>
+          <li><a href="#">Product Registration</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>About</h4>
+        <ul>
+          <li><a href="#">Who We Are</a></li>
+          <li><a href="#">Heritage</a></li>
+          <li><a href="#">Our Impact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__copy">&copy; Faucets. All Rights Reserved</p>
+      <div class="footer__social">
+        <a href="#" aria-label="Facebook"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+        <a href="#" aria-label="Instagram"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+        <a href="#" aria-label="Pinterest"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0a12 12 0 0 0-4.37 23.17c-.1-.94-.2-2.4.04-3.44l1.4-5.96s-.37-.73-.37-1.8c0-1.7 1-2.95 2.2-2.95 1.03 0 1.53.77 1.53 1.7 0 1.04-.67 2.6-1 4.04-.3 1.23.62 2.24 1.83 2.24 2.2 0 3.9-2.32 3.9-5.66 0-2.96-2.13-5.03-5.17-5.03-3.52 0-5.6 2.64-5.6 5.37 0 1.06.4 2.2.92 2.82.1.12.12.23.08.35l-.34 1.38c-.05.23-.18.28-.42.17-1.56-.73-2.54-3-2.54-4.83 0-3.93 2.86-7.55 8.24-7.55 4.33 0 7.7 3.08 7.7 7.2 0 4.3-2.7 7.76-6.46 7.76-1.26 0-2.45-.66-2.86-1.43l-.78 2.96c-.28 1.08-1.04 2.44-1.55 3.27A12 12 0 1 0 12 0z"/></svg></a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/sprae" data-prefix="data-" data-start></script>
+</body>
+</html>
